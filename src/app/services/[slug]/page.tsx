@@ -11,6 +11,7 @@ import { CTASection } from '@/components/CTASection';
 import { JsonLd } from '@/components/JsonLd';
 import { SidebarCallCard } from '@/components/SidebarCallCard';
 import { TrustStrip } from '@/components/TrustStrip';
+import { PriceTable } from '@/components/PriceTable';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -120,6 +121,10 @@ export default async function ServicePage({ params }: Params) {
             <div className="rounded-3xl border border-accent-500/40 bg-accent-500/10 p-6">
               <h2 className="text-lg font-extrabold text-brand-950">هزینه {service.navLabel}</h2>
               <p className="mt-3 leading-8 text-slate-700">{service.priceNote}</p>
+              {/* جدول تعرفه از منبع واحد (content/prices.json) — همان اعدادی که در /prices/ است */}
+              <div className="mt-5">
+                <PriceTable categoryIds={[...(priceCategoryFor[service.slug] ?? []), 'inspection']} />
+              </div>
               <Link href="/prices/" className="mt-3 inline-flex text-sm font-bold text-brand-700 underline decoration-accent-400 underline-offset-4">
                 جدول کامل تعرفه‌ها ←
               </Link>

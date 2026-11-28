@@ -10,29 +10,35 @@ import fs from 'node:fs';
 
 const FILE = 'content/posts.json';
 const DRY = process.argv.includes('--dry');
-const TODAY = '2026-11-15';
-const TODAY_FA = '۲۴ آبان ۱۴۰۵';
+const TODAY = '2026-11-28';
+const TODAY_FA = '۷ آذر ۱۴۰۵';
 
-// مقالاتی که در این موج لینک‌سازی داخلی/سئوی محلی به‌روز شدند
+// مقالاتی که در موج «بازیابی CTR و رفع هم‌نوع‌خواری» تیتر/متای تازه گرفتند
 const TARGETS = [
-  'mainboard-repair-cost',
-  'standby-light-blinking',
-  'daewoo-repair-cost',
   'snowa-repair-cost',
-  'android-flash-cost',
-  'daewoo-tv-wont-turn-on',
-  'snowa-stuck-on-logo',
-  'daewoo-vs-snowa',
-  'snowa-android-slow',
-  'daewoo-tv-repair',
   'snowa-tv-repair',
-  'tv-repair-cost',
-  'tv-wont-turn-on',
+  'snowa-backlight-replacement',
+  'daewoo-repair-cost',
+  'daewoo-tv-repair',
+  'daewoo-backlight-replacement',
+  'lg-backlight-replacement',
+  'samsung-backlight-replacement',
+  'backlight-cost-by-size',
+  'backlight-repair-vs-replace',
+  'backlight-signs',
   'power-board-signs',
   'black-screen-with-sound',
-  'extend-tv-lifespan',
+  'wall-mount-guide',
+  'wall-mount-duo-snowa',
+  'tv-repair-cost',
+  'standby-light-blinking',
+  'tv-wont-turn-on',
+  'snowa-stuck-on-logo',
+  'snowa-android-slow',
   'broken-panel-duo-snowa',
-  'backlight-cost-by-size',
+  'panel-vs-new-tv',
+  'extend-tv-lifespan',
+  'daewoo-vs-snowa',
 ];
 
 const posts = JSON.parse(fs.readFileSync(FILE, 'utf8'));
