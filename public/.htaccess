@@ -1,21 +1,53 @@
+# تنظیمات هاست آپاچی (میهن‌وب‌هاست)
+#
+# چرا این فایل مهم است: وقتی سایت از GitHub Pages به هاست اشتراکی منتقل شد،
+# چند رفتار پیش‌فرض گیت‌هاب (ریدایرکت /index.html، کاراکترست، هدر کش) از دست رفت.
+# این فایل همان‌ها را روی آپاچی بازمی‌گرداند.
+
 RewriteEngine On
 
 # 404 صفحه اختصاصی (خروجی استاتیک Next.js)
 ErrorDocument 404 /404.html
 
-# اجبار HTTPS و ریدایرکت www به ریشه (دو شرط با OR در یک قانون)
+# ── ۱) کاراکترست ─────────────────────────────────────────────────────────────
+# بدون این خط، هدر پاسخ `text/html` بدون charset می‌رود؛ متن فارسی باید
+# صریح UTF-8 اعلام شود تا خزنده و مرورگر یکسان رمزگشایی کنند.
+AddDefaultCharset UTF-8
+
+# ── ۲) حذف نسخه تکراری /index.html ───────────────────────────────────────────
+# روی GitHub Pages آدرس /about/index.html به /about/ ریدایرکت می‌شد؛ آپاچی
+# همان محتوا را با 200 سرو می‌کند و دو URL تکراری می‌سازد. این قانون 301 می‌کند.
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L,NE]
+
+# ── ۳) اجبار HTTPS و ریدایرکت www به ریشه (دو شرط با OR در یک قانون) ─────────
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^pich-goshti\.ir$ [NC]
 RewriteRule ^(.*)$ https://pich-goshti.ir/$1 [R=301,L]
 
-# کش طولانی برای فایل‌های سمت کاربر
+# ── ۴) هدرها ─────────────────────────────────────────────────────────────────
 <IfModule mod_headers.c>
+  # کش طولانی برای فایل‌های سمت کاربر (نام فایل‌ها هش‌دار است)
   <FilesMatch "\.(css|js|woff2?|png|jpg|jpeg|webp|avif|gif|svg|ico)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
+
+  # HTML: کش کوتاه با اعتبارسنجی مجدد — هم سرعت، هم تازگی برای خزنده
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=600, must-revalidate"
+  </FilesMatch>
+
+  # سخت‌سازی پایه (بدون اثر روی سئو، فقط بهداشت هدرها)
+  Header unset X-Powered-By
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
-# فشرده‌سازی
+# ── ۵) اعتبارسنجی کش (ETag) ──────────────────────────────────────────────────
+# هاست فعلاً ETag نمی‌فرستد؛ بدون آن گوگل نمی‌تواند درخواست شرطی بزند
+# و هر خزش کل صفحه را دوباره می‌گیرد (هزینه خزش بالا، تازگی کمتر).
+FileETag MTime Size
+
+# ── ۶) فشرده‌سازی ────────────────────────────────────────────────────────────
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
 </IfModule>
