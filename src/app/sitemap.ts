@@ -33,8 +33,11 @@ const LASTMOD = readLastmod();
 function lastmodFor(pathname: string, fallback: Date): Date {
   const raw = LASTMOD[pathname];
   if (!raw) return fallback;
-  const d = new Date(`${raw}T12:00:00.000Z`);
-  return Number.isNaN(d.getTime()) ? fallback : d;
+  // تاریخ‌های فقط-روز (مثل dateUpdated مقالات) ساعت ندارند → ظهر UTC
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T12:00:00.000Z` : raw);
+  if (Number.isNaN(d.getTime())) return fallback;
+  // lastmod آینده اعتماد گوگل را از بین می‌برد (اختلاف ساعت کامیت/سرور)
+  return d.getTime() > Date.now() ? new Date() : d;
 }
 
 /** جدیدترین تاریخ به‌روزرسانی بین همه مقالات — fallback صفحات ایستا */

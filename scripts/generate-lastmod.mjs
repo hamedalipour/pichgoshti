@@ -16,21 +16,22 @@ const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'content', 'lastmod.json');
 const BASELINE = '2026-09-26';
 
-/** آخرین تاریخ کامیت یک فایل (YYYY-MM-DD) یا null */
+/** آخرین تاریخ کامیت یک فایل (ISO با ساعت) یا null */
 function gitDate(file) {
   try {
-    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', file], {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], {
       cwd: ROOT,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
-    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+    return out && !Number.isNaN(Date.parse(out)) ? out : null;
   } catch {
     return null;
   }
 }
 
-const latest = (...dates) => dates.filter(Boolean).sort().at(-1) ?? BASELINE;
+const latest = (...dates) =>
+  dates.filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1) ?? BASELINE;
 
 /** slugهای داخل یک فایل data را پیدا می‌کند (برای areas که چند slug در یک فایل است) */
 function slugsIn(file) {
