@@ -35,6 +35,38 @@ function withoutBrandSuffix(title: string): string {
   return title.replace(new RegExp(`\\s*(?:[|–—-]\\s*)?${brand}\\s*$`), '').trim();
 }
 
+/**
+ * ساخت عنوان نهایی SERP.
+ *
+ * قالب ریشه `%s | پیچ‌گوشتی` است، ولی وقتی عنوان خودش بلند است پسوند برند
+ * عنوان را از ۶۰ کاراکتر رد می‌کند و گوگل انتهای آن را می‌برد. پس پسوند
+ * فقط وقتی اضافه می‌شود که جا داشته باشد؛ در غیر این صورت عنوان خام می‌رود.
+ */
+export function serpTitle(title: string, max = 60): string {
+  const base = withoutBrandSuffix(title);
+  const branded = `${base} | ${siteConfig.name}`;
+  return branded.length <= max ? branded : base;
+}
+
+/**
+ * کوتاه‌کردن توضیح متا به ۱۶۰ کاراکتر در نزدیک‌ترین مرز جمله/کلمه.
+ * توضیح بلندتر از این در SERP بریده می‌شود؛ بریدن کنترل‌شده بهتر از بریدن
+ * وسط کلمه توسط گوگل است.
+ */
+export function clampDescription(description: string, max = 160): string {
+  const d = description.trim().replace(/\s+/g, ' ');
+  if (d.length <= max) return d;
+  const cut = d.slice(0, max);
+  const boundary = Math.max(
+    cut.lastIndexOf('،'),
+    cut.lastIndexOf('؛'),
+    cut.lastIndexOf('.'),
+    cut.lastIndexOf(' '),
+  );
+  const body = (boundary >= max * 0.6 ? cut.slice(0, boundary) : cut).trim();
+  return `${body.replace(/[،؛.,]$/, '')}…`;
+}
+
 /** سازنده متادیتای استاندارد سئو برای همه صفحات */
 export function buildMetadata({
   title,
@@ -46,9 +78,11 @@ export function buildMetadata({
   noIndex = false,
 }: MetaInput): Metadata {
   const url = absoluteUrl(pathof(path));
+  const desc = clampDescription(description);
   return {
-    title: withoutBrandSuffix(title),
-    description,
+    // absolute یعنی قالب ریشه دوباره پسوند اضافه نکند (serpTitle خودش تصمیم می‌گیرد)
+    title: { absolute: serpTitle(title) },
+    description: desc,
     keywords: keywords?.length ? keywords : undefined,
     alternates: {
       canonical: url,
@@ -58,7 +92,7 @@ export function buildMetadata({
     robots: noIndex ? { index: false, follow: false } : baseRobots,
     openGraph: {
       title,
-      description,
+      description: desc,
       url,
       siteName: siteConfig.name,
       locale: 'fa_IR',
@@ -69,7 +103,7 @@ export function buildMetadata({
     twitter: {
       card: 'summary_large_image',
       title,
-      description,
+      description: desc,
     },
   };
 }

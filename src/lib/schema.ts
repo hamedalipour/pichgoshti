@@ -25,7 +25,8 @@ export function getLocalBusinessSchema() {
       streetAddress: siteConfig.address.street,
       addressLocality: siteConfig.address.city,
       addressRegion: siteConfig.address.province,
-      postalCode: siteConfig.address.postalCode,
+      // فقط اگر واقعاً ثبت شده باشد؛ فیلد خالی در اسکیما یعنی داده ناقص
+      ...(siteConfig.address.postalCode ? { postalCode: siteConfig.address.postalCode } : {}),
       addressCountry: 'IR',
     },
     geo: {
@@ -117,6 +118,8 @@ export function getOrganizationSchema() {
       '@type': 'PostalAddress',
       streetAddress: siteConfig.address.street,
       addressLocality: siteConfig.address.city,
+      addressRegion: siteConfig.address.province,
+      ...(siteConfig.address.postalCode ? { postalCode: siteConfig.address.postalCode } : {}),
       addressCountry: 'IR',
     },
     sameAs: Object.values(siteConfig.social).filter(Boolean),

@@ -15,7 +15,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # false وگرنه رانی که وسط آپلود FTP است کشته می‌شود و سایت با دو بیلد نیمه‌کاره می‌ماند
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -23,6 +24,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # تاریخ کامل کامیت‌ها لازم است؛ prebuild برای lastmod از git log استفاده می‌کند
+          fetch-depth: 0
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -88,6 +92,8 @@ jobs:
         run: |
           mkdir -p out
           tar -xf out-extracted/artifact.tar -C out
+          # CNAME فقط برای GitHub Pages است؛ نباید روی هاست ایران آپلود شود
+          rm -f out/CNAME
       - name: Install lftp
         run: sudo apt-get update -y && sudo apt-get install -y lftp
       - name: Upload to Iranian host
@@ -103,7 +109,11 @@ jobs:
           set net:max-retries 3
           set net:timeout 30
           cd /public_html
+          rm -f CNAME
           lcd "$GITHUB_WORKSPACE/out"
-          mirror -R --delete --no-perms
+          mirror -R --delete --no-perms --exclude='^CNAME$'
           bye
           EOF
+      - name: Verify deployed build (integrity)
+        # اگر آپلود نیمه‌کاره باشد (بیلد ID متفاوت / صفحه‌ی ناقص / هدر غلط) دیپلوی fail می‌شود
+        run: node scripts/verify-deploy.mjs --pages 16

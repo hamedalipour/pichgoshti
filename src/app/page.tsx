@@ -6,7 +6,7 @@ import { HomeMore } from '@/components/HomeMore';
 import { CTASection } from '@/components/CTASection';
 
 export const metadata = buildMetadata({
-  title: 'تعمیر تلویزیون دوو و اسنوا در تهران | اعزام تکنسین کمتر از ۲ ساعت',
+  title: 'تعمیر تلویزیون دوو و اسنوا در تهران | اعزام در ۲ ساعت',
   description: siteConfig.description,
   path: '/',
   keywords: [

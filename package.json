@@ -9,6 +9,8 @@
     "start": "next start",
     "admin": "node server.mjs",
     "start:prod": "node scripts/ensure-content.mjs && npm run build && node server.mjs",
+    "prebuild": "node scripts/generate-lastmod.mjs",
+    "lastmod": "node scripts/generate-lastmod.mjs",
     "sync-seed": "node -e \"const fs=require('fs');for(const f of ['site.json','prices.json','posts.json','faqs.json','testimonials.json'])fs.copyFileSync('content/'+f,'content-seed/'+f);console.log('✓ seed همگام شد')\""
   },
   "dependencies": {

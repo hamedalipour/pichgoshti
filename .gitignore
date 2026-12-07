@@ -7,6 +7,8 @@
 
 # runtime artifacts
 /content/backups/
+# ساخته‌شده توسط prebuild از تاریخ کامیت‌ها (scripts/generate-lastmod.mjs)
+/content/lastmod.json
 dev-server.log
 admin-server.log
 build.log
