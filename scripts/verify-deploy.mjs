@@ -141,6 +141,26 @@ const ghost = await get('/this-page-does-not-exist-verify/');
 if (ghost.status === 404) ok('soft-404 نداریم (۴۰۴ واقعی)');
 else fail(`آدرس ناموجود باید ۴۰۴ بدهد، داد ${ghost.status}`);
 
+// ── ۵) ادغام محله‌ها: اسلاگ‌های قدیمی باید ۳۰۱ بدهند و نقشه سایت ۱۶ صفحه محله داشته باشد ──
+console.log('\n== ۵) ادغام محله‌ها ==');
+const MERGED = {
+  majidieh: '/areas/narmak/',
+  azadi: '/areas/sadeghieh/',
+  pirouzi: '/areas/ray/',
+};
+for (const [old, target] of Object.entries(MERGED)) {
+  for (const suffix of ['/', '']) {
+    const r = await get(`/areas/${old}${suffix}`);
+    const loc = r.location ? new URL(r.location).pathname : '';
+    if (r.status === 301 && loc === target) ok(`/areas/${old}${suffix || '(بدون اسلش)'} → 301 ${target}`);
+    else fail(`/areas/${old}${suffix} باید 301 به ${target} بدهد، داد ${r.status} ${loc}`);
+  }
+}
+const areaCount = sitemapUrls.filter((p) => p.startsWith('/areas/') && p !== '/areas/').length;
+console.log(`  تعداد صفحه محله در نقشه سایت: ${areaCount}`);
+if (areaCount !== 16) fail(`نقشه سایت باید ۱۶ صفحه محله داشته باشد، دارد ${areaCount}`);
+else ok('۱۶ صفحه محله در نقشه سایت');
+
 // ── نتیجه ───────────────────────────────────────────────────────────────────
 console.log('\n════ نتیجه ════');
 if (failures.length) {

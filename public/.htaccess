@@ -19,6 +19,15 @@ AddDefaultCharset UTF-8
 # همان محتوا را با 200 سرو می‌کند و دو URL تکراری می‌سازد. این قانون 301 می‌کند.
 RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L,NE]
 
+# ── ۲-ب) ادغام محله‌ها: اسلاگ قدیمی ۳۰۱ به صفحه مقصد ───────────────────────────
+# سه محله با همسایه نزدیک‌تر ادغام شدند (طرح: docs/superpowers/specs/
+# 2026-12-12-area-pages-design.md). بدون این ریدایرکت، سیگنال لینک‌های قدیمی
+# روی ۴۰۴ می‌ریزد. قبل از قانون HTTPS گذاشته شده تا درخواست http هم یک‌پرش
+# به آدرس https برسد.
+RewriteRule ^areas/majidieh/?$ https://pich-goshti.ir/areas/narmak/ [R=301,L]
+RewriteRule ^areas/azadi/?$ https://pich-goshti.ir/areas/sadeghieh/ [R=301,L]
+RewriteRule ^areas/pirouzi/?$ https://pich-goshti.ir/areas/ray/ [R=301,L]
+
 # ── ۳) اجبار HTTPS و ریدایرکت www به ریشه (دو شرط با OR در یک قانون) ─────────
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^pich-goshti\.ir$ [NC]
