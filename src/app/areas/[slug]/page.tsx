@@ -88,6 +88,23 @@ export default async function AreaPage({ params }: Params) {
               ))}
             </div>
 
+            {/* پوشش خیابان‌ها و نشانه‌ها — متن یکتای هر محله، نه قالب مشترک */}
+            {area.coverage && area.coverage.length > 0 && (
+              <div data-area-coverage>
+                <p className="mb-3 text-sm font-extrabold text-slate-500">پوشش این محدوده</p>
+                <ul className="flex flex-wrap gap-2">
+                  {area.coverage.map((c) => (
+                    <li
+                      key={c}
+                      className="rounded-full bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-600"
+                    >
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <div className="grid gap-4 sm:grid-cols-3">
               {[
                 { icon: '⚡', label: 'زمان اعزام', value: area.arrival },
@@ -130,7 +147,7 @@ export default async function AreaPage({ params }: Params) {
             <div>
               <SectionHeading align="start" title="سوالات رایج مشتریان این منطقه" />
               <div className="mt-6">
-                <FaqAccordion faqs={areaFaqs} withSchema />
+                <FaqAccordion faqs={area.faqs ?? areaFaqs} withSchema />
               </div>
             </div>
 
