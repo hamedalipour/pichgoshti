@@ -151,7 +151,7 @@ const MERGED = {
 for (const [old, target] of Object.entries(MERGED)) {
   for (const suffix of ['/', '']) {
     const r = await get(`/areas/${old}${suffix}`);
-    const loc = r.location ? new URL(r.location).pathname : '';
+    const loc = r.location ? new URL(r.location, 'https://pich-goshti.ir').pathname : '';
     if (r.status === 301 && loc === target) ok(`/areas/${old}${suffix || '(بدون اسلش)'} → 301 ${target}`);
     else fail(`/areas/${old}${suffix} باید 301 به ${target} بدهد، داد ${r.status} ${loc}`);
   }
