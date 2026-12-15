@@ -7,6 +7,7 @@ const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).
 let blocks = 0;
 const bad = [];
 const empty = [];
+const dupUrl = [];
 
 for (const p of urls) {
   const file = path.join('out', p.replace(/^\/|\/$/g, ''), 'index.html');
@@ -21,6 +22,11 @@ for (const p of urls) {
       continue;
     }
     const walk = (o) => {
+      if (typeof o === 'string') {
+        // URL دوباره پیشوند شده: https://domain/https://domain/...
+        if (/https?:\/\/[^\s"']*https?:\/\//i.test(o)) dupUrl.push(`${p}: ${o.slice(0, 90)}`);
+        return;
+      }
       if (!o || typeof o !== 'object') return;
       if (Array.isArray(o)) return o.forEach(walk);
       if (o['@type'] === 'PostalAddress') {
@@ -38,3 +44,9 @@ console.log(`parse errors: ${bad.length}`);
 bad.slice(0, 5).forEach((b) => console.log('  ' + b));
 console.log(`empty address fields: ${empty.length}`);
 empty.slice(0, 5).forEach((b) => console.log('  ' + b));
+console.log(`double-prefixed URLs: ${dupUrl.length}`);
+dupUrl.slice(0, 10).forEach((b) => console.log('  ' + b));
+
+if (bad.length || empty.length || dupUrl.length) {
+  process.exitCode = 1;
+}

@@ -66,8 +66,9 @@ export function baleUrl(): string {
   return `https://ble.ir/${v.replace(/^@/, '')}`;
 }
 
-/** تبدیل مسیر داخلی به URL مطلق */
+/** تبدیل مسیر داخلی به URL مطلق — اگر ورودی از قبل مطلق باشد دست نمی‌زند */
 export function absoluteUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
   return `${siteConfig.url}${path}`;
 }
 
