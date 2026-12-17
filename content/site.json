@@ -11,14 +11,14 @@
   "bale": "09352111146",
   "email": "info@pichgoshti.ir",
   "address": {
-    "street": "جمالزاده، خیابان شهید لبافی‌نژاد، جمالزاده جنوبی، خیابان جمهوری اسلامی، بورس لوازم صوتی و تصویری",
+    "street": "کارگر جنوبی، جمهوری اسلامی، بین خط ویژه و یاسری (محلهٔ جمالزاده)",
     "city": "تهران",
     "province": "تهران",
     "postalCode": ""
   },
   "geo": {
-    "lat": 35.69626,
-    "lng": 51.38919
+    "lat": 35.69632,
+    "lng": 51.38652
   },
   "workingHours": "شنبه تا پنجشنبه ۹ صبح تا ۸ شب — جمعه‌ها با هماهنگی قبلی",
   "social": {
@@ -26,7 +26,10 @@
     "telegram": "https://t.me/pichgoshti",
     "aparat": "https://www.aparat.com/pichgoshti"
   },
-  "profiles": ["https://balad.ir/p/3u9Xqp28wbjgGj"],
+  "profiles": [
+    "https://neshan.org/maps/places/e3de6c6b87e495db8e9443edd270b4f5",
+    "https://balad.ir/p/3u9Xqp28wbjgGj"
+  ],
   "foundedYear": "1392",
   "stats": {
     "years": "۱۲+",
