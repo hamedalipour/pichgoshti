@@ -20,6 +20,8 @@ export interface SiteConfig {
   geo: { lat: number; lng: number };
   workingHours: string;
   social: { instagram: string; telegram: string; aparat: string };
+  /** پروفایل‌های خارجی کسب‌وکار (بلد، نشان، …) برای sameAs در اسکیما */
+  profiles?: string[];
   foundedYear: string;
   stats: {
     years: string;

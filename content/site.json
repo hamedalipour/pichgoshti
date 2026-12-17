@@ -11,7 +11,7 @@
   "bale": "09352111146",
   "email": "info@pichgoshti.ir",
   "address": {
-    "street": "تهران، خیابان جمهوری",
+    "street": "جمالزاده، خیابان شهید لبافی‌نژاد، جمالزاده جنوبی، خیابان جمهوری اسلامی، بورس لوازم صوتی و تصویری",
     "city": "تهران",
     "province": "تهران",
     "postalCode": ""
@@ -26,6 +26,7 @@
     "telegram": "https://t.me/pichgoshti",
     "aparat": "https://www.aparat.com/pichgoshti"
   },
+  "profiles": ["https://balad.ir/p/3u9Xqp28wbjgGj"],
   "foundedYear": "1392",
   "stats": {
     "years": "۱۲+",

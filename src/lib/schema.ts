@@ -3,6 +3,12 @@ import { services } from '@/data/services';
 import { areaGroups } from '@/data/areas';
 import { averageRating, totalReviews, testimonials } from '@/data/testimonials';
 
+/** همهٔ پروفایل‌های خارجی کسب‌وکار (شبکه‌های اجتماعی + دفترهای محلی مثل بلد) برای sameAs */
+const sameAsUrls = [
+  ...Object.values(siteConfig.social).filter(Boolean),
+  ...(siteConfig.profiles ?? []).filter(Boolean),
+];
+
 /** اسکیمای LocalBusiness (ریشه سئوی محلی) */
 export function getLocalBusinessSchema() {
   return {
@@ -62,7 +68,7 @@ export function getLocalBusinessSchema() {
       reviewBody: t.text,
       datePublished: t.date,
     })),
-    sameAs: Object.values(siteConfig.social).filter(Boolean),
+    sameAs: sameAsUrls,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'خدمات تعمیرات تلویزیون',
@@ -122,7 +128,7 @@ export function getOrganizationSchema() {
       ...(siteConfig.address.postalCode ? { postalCode: siteConfig.address.postalCode } : {}),
       addressCountry: 'IR',
     },
-    sameAs: Object.values(siteConfig.social).filter(Boolean),
+    sameAs: sameAsUrls,
   };
 }
 
