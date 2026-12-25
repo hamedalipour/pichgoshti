@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { services } from '@/data/services';
 import { areas } from '@/data/areas';
 import { buildMetadata } from '@/lib/seo';
-import { getServiceSchema } from '@/lib/schema';
+import { getServiceSchema, getLocalBusinessSchema } from '@/lib/schema';
+import { posts } from '@/data/posts';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SectionHeading } from '@/components/SectionHeading';
 import { FaqAccordion } from '@/components/FaqAccordion';
@@ -48,6 +49,22 @@ const priceCategoryFor: Record<string, string[]> = {
   'wall-mount': ['install'],
 };
 
+/** راهنمای مرتبط هر خدمت — لینک‌های متنی به مقالات هزینه/عیب‌یابی */
+const guideFor: Record<string, string[]> = {
+  backlight: ['backlight-cost-by-size', 'backlight-repair-vs-replace', 'black-screen-with-sound'],
+  'power-board': ['power-board-signs', 'daewoo-repair-cost', 'snowa-repair-cost'],
+  mainboard: ['mainboard-repair-cost', 'tv-line-repair-cost', 'daewoo-repair-cost'],
+  tcon: ['tv-line-repair-cost', 'backlight-signs', 'panel-vs-new-tv'],
+  panel: ['broken-panel-duo-snowa', 'panel-vs-new-tv', 'tv-line-repair-cost'],
+  'android-tv': ['snowa-repair-cost', 'snowa-stuck-on-logo', 'snowa-android-slow'],
+  'smart-tv': ['snowa-android-slow', 'snowa-stuck-on-logo', 'daewoo-vs-snowa'],
+  'wall-mount': ['wall-mount-guide', 'wall-mount-duo-snowa'],
+  led: ['backlight-cost-by-size', 'black-screen-with-sound'],
+  lcd: ['backlight-cost-by-size', 'backlight-repair-vs-replace'],
+  oled: ['lg-backlight-replacement', 'panel-vs-new-tv'],
+  qled: ['samsung-backlight-replacement', 'backlight-cost-by-size'],
+};
+
 export default async function ServicePage({ params }: Params) {
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
@@ -56,9 +73,13 @@ export default async function ServicePage({ params }: Params) {
   const related = service.related
     .map((r) => services.find((s) => s.slug === r))
     .filter((s): s is (typeof services)[number] => Boolean(s));
+  const guides = (guideFor[service.slug] ?? [])
+    .map((s) => posts.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema()} />
       <JsonLd
         data={getServiceSchema({
           name: service.navLabel,
@@ -136,6 +157,25 @@ export default async function ServicePage({ params }: Params) {
                 <FaqAccordion faqs={service.faqs} />
               </div>
             </div>
+
+            {guides.length > 0 && (
+              <div>
+                <SectionHeading align="start" title="راهنمای مرتبط" />
+                <ul className="mt-6 flex flex-col gap-2 rounded-3xl bg-slate-50 p-5">
+                  {guides.map((p) => (
+                    <li key={p.slug}>
+                      <Link
+                        href={`/blog/${p.slug}/`}
+                        className="flex items-center justify-between gap-3 rounded-xl px-3 py-3 text-sm font-bold text-slate-700 transition hover:bg-white hover:text-brand-700"
+                      >
+                        {p.title}
+                        <span aria-hidden="true">←</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </article>
 
           <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">

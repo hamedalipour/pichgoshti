@@ -1,5 +1,7 @@
 import { brands } from '@/data/brands';
 import { buildMetadata } from '@/lib/seo';
+import { getLocalBusinessSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHero } from '@/components/SectionHeading';
 import { BrandCard } from '@/components/Cards';
 import { CTASection } from '@/components/CTASection';
@@ -20,7 +22,9 @@ export const metadata = buildMetadata({
 export default function BrandsPage() {
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema()} />
       <PageHero
+        breadcrumbs={[{ name: 'برندها' }]}
         title="تعمیر تخصصی تلویزیون دوو و اسنوا"
         description="دوو و اسنوا تخصص اصلی کارگاه ما هستند؛ ایرادهای رایج و هزینه تعمیر هر برند را در صفحه خودش ببینید. سایر برندها هم با همان تجهیزات و گارانتی پوشش داده می‌شوند."
       />

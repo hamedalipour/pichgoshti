@@ -9,15 +9,18 @@ export function FaqAccordion({
   faqs,
   withSchema = false,
   title = 'سوالات متداول',
+  showHeading = false,
 }: {
   faqs: Faq[];
   withSchema?: boolean;
   title?: string;
+  /** عنوان sr-only فقط وقتی صفحه خودش عنوان قابل‌مشاهده ندارد */
+  showHeading?: boolean;
 }) {
   return (
     <div>
       {withSchema && <JsonLd data={faqSchema(faqs)} />}
-      <h2 className="sr-only">{title}</h2>
+      {showHeading && <h2 className="sr-only">{title}</h2>}
       <div className="flex flex-col gap-3">
         {faqs.map((f) => (
           <details key={f.q} className="faq group rounded-2xl border border-slate-200 bg-white open:border-brand-200 open:bg-brand-50/40">

@@ -28,6 +28,20 @@ RewriteRule ^areas/majidieh/?$ https://pich-goshti.ir/areas/narmak/ [R=301,L]
 RewriteRule ^areas/azadi/?$ https://pich-goshti.ir/areas/sadeghieh/ [R=301,L]
 RewriteRule ^areas/pirouzi/?$ https://pich-goshti.ir/areas/ray/ [R=301,L]
 
+# ── ۲-ج) ریدایرکت ۳۰۱ آدرس‌های قدیمی (نقشه مهاجرت GSC ۱۴۰۵) ──────────────────
+# همه آدرس‌های قدیمیِ ثبت‌شده در سرچ کنسول (۴۰۴/ریدایرکت‌شده) در «یک پرش»
+# به معادل فعلی می‌رسند؛ بدون زنجیره و بدون حذف URL. قبل از قانون HTTPS
+# قرار گرفته‌اند تا درخواست http هم مستقیم به مقصد https برسد.
+# نسخه‌های با/بدون اسلش و index.html هم پوشش داده شده‌اند.
+RewriteRule ^tv-repair(?:/index\.html)?/?$ https://pich-goshti.ir/services/ [R=301,L]
+RewriteRule ^blog/tv-repair-prices-1405(?:/index\.html)?/?$ https://pich-goshti.ir/blog/tv-repair-cost/ [R=301,L]
+RewriteRule ^blog/broken-panel-repair(?:/index\.html)?/?$ https://pich-goshti.ir/blog/broken-panel-duo-snowa/ [R=301,L]
+RewriteRule ^blog/backlight-repair-cost(?:/index\.html)?/?$ https://pich-goshti.ir/blog/backlight-cost-by-size/ [R=301,L]
+RewriteRule ^blog/daewoo-backlight-repair(?:/index\.html)?/?$ https://pich-goshti.ir/blog/daewoo-backlight-replacement/ [R=301,L]
+RewriteRule ^blog/snowa-tv-stuck-on-logo(?:/index\.html)?/?$ https://pich-goshti.ir/blog/snowa-stuck-on-logo/ [R=301,L]
+RewriteRule ^blog/backlight-repair-vs-replacement(?:/index\.html)?/?$ https://pich-goshti.ir/blog/backlight-repair-vs-replace/ [R=301,L]
+RewriteRule ^blog/lg-backlight-repair(?:/index\.html)?/?$ https://pich-goshti.ir/blog/lg-backlight-replacement/ [R=301,L]
+
 # ── ۳) اجبار HTTPS و ریدایرکت www به ریشه (دو شرط با OR در یک قانون) ─────────
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^pich-goshti\.ir$ [NC]

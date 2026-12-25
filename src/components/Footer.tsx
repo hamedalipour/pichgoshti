@@ -1,8 +1,5 @@
 import Link from 'next/link';
 import { siteConfig, telHref, baleUrl } from '@/data/site';
-import { serviceOptions } from '@/data/services';
-import { areas } from '@/data/areas';
-import { brands } from '@/data/brands';
 import { Logo } from './Logo';
 import { SocialLinks } from './FooterIcons';
 
@@ -24,49 +21,46 @@ export function Footer() {
           <SocialLinks />
         </div>
 
-        <nav aria-label="خدمات تعمیرات">
-          <h2 className="mb-4 text-sm font-extrabold text-white">خدمات تعمیرات</h2>
-          <ul className="grid grid-cols-1 gap-1 text-sm">
-            {serviceOptions.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/services/${s.slug}/`} className="inline-flex items-center py-1.5 text-slate-400 transition hover:text-accent-400">
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="برندها و مناطق">
-          <h2 className="mb-4 text-sm font-extrabold text-white">برندها و مناطق</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-            {brands.slice(0, 6).map((b) => (
-              <li key={b.slug}>
-                <Link href={`/brands/${b.slug}/`} className="inline-flex items-center py-1.5 text-slate-400 transition hover:text-accent-400">
-                  تعمیر {b.name}
-                </Link>
-              </li>
-            ))}
-            <li className="col-span-2">
-              <Link href="/brands/" className="inline-flex items-center py-1.5 font-bold text-accent-400 transition hover:text-accent-300">
-                همه برندها ←
-              </Link>
-            </li>
-          </ul>
-          <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-            {areas.slice(0, 6).map((a) => (
-              <li key={a.slug}>
-                <Link href={`/areas/${a.slug}/`} className="inline-flex items-center py-1.5 text-slate-400 transition hover:text-accent-400">
-                  {a.name}
-                </Link>
-              </li>
-            ))}
-            <li className="col-span-2">
-              <Link href="/areas/" className="inline-flex items-center py-1.5 font-bold text-accent-400 transition hover:text-accent-300">
-                همه مناطق تهران ←
-              </Link>
-            </li>
-          </ul>
+        {/* فقط لینک‌های هاب و چند صفحه کلیدی — لینک‌های تخصصی در خود محتوا و صفحات هاب می‌آیند
+            تا هر صفحه ~۷۹ لینک تکراری فوتر نداشته باشد */}
+        <nav aria-label="دسترسی سریع" className="grid grid-cols-2 gap-x-6 gap-y-6 text-sm">
+          <div>
+            <h2 className="mb-3 text-sm font-extrabold text-white">صفحات اصلی</h2>
+            <ul className="flex flex-col gap-1">
+              {[
+                { href: '/prices/', label: 'تعرفه‌ها و قیمت‌ها' },
+                { href: '/services/', label: 'همه خدمات تعمیرات' },
+                { href: '/brands/', label: 'همه برندها' },
+                { href: '/areas/', label: 'مناطق تحت پوشش تهران' },
+                { href: '/blog/', label: 'وبلاگ و راهنماها' },
+                { href: '/faq/', label: 'سوالات متداول' },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="inline-flex items-center py-1.5 text-slate-400 transition hover:text-accent-400">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="mb-3 text-sm font-extrabold text-white">پرتجستجو</h2>
+            <ul className="flex flex-col gap-1">
+              {[
+                { href: '/services/backlight/', label: 'تعویض بک‌لایت تلویزیون' },
+                { href: '/brands/snowa/', label: 'تعمیر تلویزیون اسنوا' },
+                { href: '/brands/daewoo/', label: 'تعمیر تلویزیون دوو' },
+                { href: '/blog/backlight-cost-by-size/', label: 'هزینه تعویض بک‌لایت' },
+                { href: '/blog/tv-repair-cost/', label: 'هزینه تعمیر تلویزیون ۱۴۰۵' },
+              ].map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="inline-flex items-center py-1.5 text-slate-400 transition hover:text-accent-400">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
 
         <div>
@@ -108,9 +102,7 @@ export function Footer() {
           <p>© {year} تمامی حقوق برای {siteConfig.legalName} محفوظ است.</p>
           <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <li><Link href="/about/" className="inline-flex px-1 py-1.5 transition hover:text-slate-300">درباره ما</Link></li>
-            <li><Link href="/faq/" className="inline-flex px-1 py-1.5 transition hover:text-slate-300">سوالات متداول</Link></li>
             <li><Link href="/terms/" className="inline-flex px-1 py-1.5 transition hover:text-slate-300">شرایط استفاده</Link></li>
-            <li><Link href="/contact/" className="inline-flex px-1 py-1.5 transition hover:text-slate-300">تماس</Link></li>
           </ul>
         </div>
       </div>

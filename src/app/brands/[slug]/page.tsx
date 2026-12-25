@@ -4,6 +4,8 @@ import { brands, getBrandFaqs } from '@/data/brands';
 import { services } from '@/data/services';
 import { areas } from '@/data/areas';
 import { buildMetadata } from '@/lib/seo';
+import { getLocalBusinessSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ServiceCard } from '@/components/Cards';
@@ -54,6 +56,7 @@ export default async function BrandPage({ params }: Params) {
 
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema()} />
       <section className="border-b border-slate-100 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10">
           <Breadcrumbs items={[{ name: 'برندها', href: '/brands/' }, { name: `تعمیر ${brand.name}` }]} />

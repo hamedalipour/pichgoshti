@@ -1,19 +1,23 @@
 import { areaGroups, areas } from '@/data/areas';
 import { buildMetadata } from '@/lib/seo';
+import { getLocalBusinessSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHero } from '@/components/SectionHeading';
 import { AreaCard } from '@/components/Cards';
 import { CTASection } from '@/components/CTASection';
 
 export const metadata = buildMetadata({
-  title: 'مناطق تحت پوشش تعمیر تلویزیون در تهران',
-  description: `${areas.length.toLocaleString('fa-IR')} محله و منطقه تهران تحت پوشش اعزام تکنسین تعمیرات تلویزیون؛ با زمان اعزام مشخص و گارانتی کتبی.`,
+  title: 'مناطق تحت پوشش تعمیر تلویزیون در تهران | اعزام زیر ۲ ساعت',
+  description: `${areas.length.toLocaleString('fa-IR')} محله و منطقه تهران تحت پوشش اعزام تکنسین تعمیرات تلویزیون؛ با زمان اعزام مشخص، عیب‌یابی شفاف در محل و گارانتی کتبی ۳ ماهه.`,
   path: '/areas/',
 });
 
 export default function AreasPage() {
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema()} />
       <PageHero
+        breadcrumbs={[{ name: 'مناطق تهران' }]}
         title="مناطق تحت پوشش تعمیر تلویزیون در تهران"
         description="تکنسین‌های ما در همه مناطق تهران اعزام دارند؛ زمان اعزام هر منطقه را در صفحه اختصاصی آن ببینید و درخواست را در چند ثانیه ثبت کنید."
       />

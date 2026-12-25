@@ -1,15 +1,22 @@
 import { buildMetadata } from '@/lib/seo';
+import { getAboutPageSchema, getLocalBusinessSchema } from '@/lib/schema';
 import { PageHero, SectionHeading } from '@/components/SectionHeading';
 import { CTASection } from '@/components/CTASection';
+import { JsonLd } from '@/components/JsonLd';
 import { Testimonials } from '@/components/Testimonials';
-import { siteConfig } from '@/data/site';
+import { siteConfig, telHref } from '@/data/site';
+import { testimonials } from '@/data/testimonials';
 import { services } from '@/data/services';
 import { areas } from '@/data/areas';
 import { brands } from '@/data/brands';
 
+const ABOUT_UPDATED_ISO = '2026-12-25';
+const ABOUT_UPDATED_FA = '۴ دی ۱۴۰۵';
+const ABOUT_DESC = `${siteConfig.legalName} از سال ${siteConfig.foundedYear} در تهران؛ تیم تخصصی تعمیر برد، بک‌لایت و پنل با گارانتی کتبی، قیمت شفاف و قطعات اورجینال.`;
+
 export const metadata = buildMetadata({
-  title: 'درباره ما — مرکز تخصصی تعمیرات تلویزیون پیچ‌گوشتی',
-  description: `${siteConfig.legalName} از سال ${siteConfig.foundedYear} در تهران؛ تیم تخصصی تعمیر برد، بک‌لایت و پنل با گارانتی کتبی، قیمت شفاف و قطعات اورجینال.`,
+  title: 'درباره ما | تیم فنی تعمیر تلویزیون پیچ‌گوشتی در تهران',
+  description: `${siteConfig.legalName} از سال ${siteConfig.foundedYear} در تهران؛ ۹ تکنسین متخصص تعمیر برد، بک‌لایت و پنل تلویزیون دوو و اسنوا با گارانتی کتبی و قیمت شفاف.`,
   path: '/about/',
 });
 
@@ -39,7 +46,10 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema({ reviewCount: testimonials.length })} />
+      <JsonLd data={getAboutPageSchema({ path: '/about/', description: ABOUT_DESC, dateModified: ABOUT_UPDATED_ISO })} />
       <PageHero
+        breadcrumbs={[{ name: 'درباره ما' }]}
         title={`درباره ${siteConfig.name}`}
         description={`${siteConfig.legalName}؛ از سال ${siteConfig.foundedYear} در تهران. کارگاه تخصصی بردها و پنل، تیمی از تکنسین‌های آموزش‌دیده و هزاران تعمیر موفق.`}
       />
@@ -128,6 +138,31 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* نویسنده/تیم فنی و تاریخ بازنگری — شفافیت E-E-A-T */}
+      <section className="mx-auto max-w-6xl px-4 py-4">
+        <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-extrabold text-brand-950">تیم فنی و بازنگری محتوا</h2>
+            <p className="text-sm text-slate-500">
+              آخرین بازنگری صفحه: <time dateTime={ABOUT_UPDATED_ISO} className="font-bold text-emerald-700">{ABOUT_UPDATED_FA}</time>
+            </p>
+          </div>
+          <p className="text-[15px] leading-9 text-slate-700">
+            محتوای راهنماها و صفحات هزینه را <strong>تیم فنی {siteConfig.name}</strong> می‌نویسد و بازبینی می‌کند؛ همان
+            تکنسین‌هایی که از سال {siteConfig.foundedYear} در کارگاه {siteConfig.address.street} روی برد پاور، برد اصلی، بک‌لایت،
+            پنل و فریم‌ور تلویزیون‌های دوو، اسنوا و سایر برندها کار می‌کنند. هر مقاله پیش از انتشار با تجربه تعمیرهای واقعی
+            کارگاه تطبیق داده می‌شود و تاریخ بازنگری آن در بالای مقاله و در اسکیمای صفحه ثبت است.
+          </p>
+          <p className="text-sm leading-8 text-slate-600">
+            برای مشاوره یا هماهنگی اعزام تکنسین:{' '}
+            <a href={telHref(siteConfig.phone)} className="font-extrabold text-brand-700 underline decoration-accent-400 underline-offset-4" dir="ltr">
+              {siteConfig.phoneDisplay}
+            </a>{' '}
+            — شنبه تا پنجشنبه ۹ صبح تا ۸ شب، به‌جز جمعه‌ها که با هماهنگی قبلی است.
+          </p>
+        </div>
       </section>
 
       <Testimonials />

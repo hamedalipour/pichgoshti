@@ -9,7 +9,7 @@ import { Footer } from '@/components/Footer';
 import { MobileCallBar } from '@/components/MobileCallBar';
 import { ConversionEvents } from '@/components/ConversionEvents';
 import { JsonLd } from '@/components/JsonLd';
-import { getLocalBusinessSchema, getOrganizationSchema, getWebsiteSchema } from '@/lib/schema';
+import { getOrganizationSchema, getWebsiteSchema } from '@/lib/schema';
 
 /* فونت وزیرمتن — self-host با next/font (بدون درخواست خارجی، بدون CLS)
    نسخه‌های *-Fa-* سابست‌شده‌اند (فقط حروف فارسی/لاتین سایت ≈19kb به‌ازای هر وزن
@@ -99,8 +99,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileCallBar />
 
-        {/* اسکیماهای سراسری */}
-        <JsonLd data={getLocalBusinessSchema()} />
+        {/* اسکیماهای سراسری — LocalBusiness در خود صفحات تزریق می‌شود تا
+            aggregateRating فقط در صفحه‌های دارای نظرات قابل مشاهده باشد */}
         <JsonLd data={getWebsiteSchema()} />
         <JsonLd data={getOrganizationSchema()} />
 

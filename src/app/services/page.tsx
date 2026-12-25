@@ -1,20 +1,24 @@
 import { services } from '@/data/services';
 import { buildMetadata } from '@/lib/seo';
+import { getLocalBusinessSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHero } from '@/components/SectionHeading';
 import { ServiceCard } from '@/components/Cards';
 import { CTASection } from '@/components/CTASection';
 
 export const metadata = buildMetadata({
-  title: 'خدمات تعمیرات تلویزیون | از برد پاور تا نصب دیواری',
+  title: 'خدمات تعمیرات تلویزیون در تهران | از برد پاور تا نصب دیواری',
   description:
-    'فهرست کامل خدمات تعمیرات تلویزیون در تهران: تعمیر برد پاور و اصلی، تعویض بک‌لایت و پنل، تعمیر T-Con، اسمارت و اندروید تلویزیون و نصب دیواری.',
+    'فهرست کامل خدمات تعمیرات تلویزیون در تهران: تعمیر برد پاور از ۹۵۰ هزار تومان، تعویض بک‌لایت از ۲.۲ میلیون، پنل، T-Con، اسمارت و اندروید و نصب دیواری — گارانتی کتبی ۳ ماهه.',
   path: '/services/',
 });
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema()} />
       <PageHero
+        breadcrumbs={[{ name: 'خدمات' }]}
         title="خدمات تعمیرات تخصصی تلویزیون"
         description="هر خدمت، صفحه اختصاصی خودش را دارد: علائم خرابی، مراحل کار، بازه هزینه و سوالات متداول. اگر مشکل تلویزیون‌تان را نمی‌شناسید، از صفحه تماس با ما شروع کنید."
       />

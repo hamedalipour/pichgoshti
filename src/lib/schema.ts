@@ -10,7 +10,10 @@ const sameAsUrls = [
 ];
 
 /** اسکیمای LocalBusiness (ریشه سئوی محلی) */
-export function getLocalBusinessSchema() {
+export function getLocalBusinessSchema(opts: { reviewCount?: number } = {}) {
+  const { reviewCount = 0 } = opts;
+  // فقط نظراتی که واقعاً در همان صفحه نمایش داده می‌شوند (۳ در خانه، همه در درباره ما)
+  const visibleReviews = reviewCount > 0 ? testimonials.slice(0, reviewCount) : [];
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -54,21 +57,30 @@ export function getLocalBusinessSchema() {
         g.areas.map((a) => ({ '@type': 'Place', name: `${a.name}، تهران` })),
       ),
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: averageRating,
-      reviewCount: totalReviews,
-      bestRating: '5',
-      worstRating: '1',
-    },
-    review: testimonials.slice(0, 5).map((t) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: t.name },
-      reviewRating: { '@type': 'Rating', ratingValue: String(t.rating), bestRating: '5' },
-      reviewBody: t.text,
-      datePublished: t.date,
-    })),
     sameAs: sameAsUrls,
+    // نقشهٔ ثبت‌شده روی نشان (هم‌راستا با NAP)
+    hasMap: siteConfig.profiles?.[0],
+    // ⚠️ aggregateRating/review فقط در صفحه‌هایی تزریق می‌شود که نظرات و امتیاز
+    // واقعاً برای کاربر دیده می‌شوند (صفحه اصلی و درباره ما)؛ نه در همه صفحات.
+    ...(visibleReviews.length > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            // همان اعداد قابل‌مشاهده در بخش نظرات: «امتیاز X از ۵ بر اساس Y نظر»
+            ratingValue: averageRating,
+            reviewCount: totalReviews,
+            bestRating: '5',
+            worstRating: '1',
+          },
+          review: visibleReviews.map((t) => ({
+            '@type': 'Review',
+            author: { '@type': 'Person', name: t.name },
+            reviewRating: { '@type': 'Rating', ratingValue: String(t.rating), bestRating: '5' },
+            reviewBody: t.text,
+            datePublished: t.date,
+          })),
+        }
+      : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'خدمات تعمیرات تلویزیون',
@@ -210,19 +222,40 @@ export function getBlogPostSchema(opts: {
   /** تصویر اصلی مقاله — مسیر نسبی از ریشه سایت */
   image?: string;
 }) {
+  const url = absoluteUrl(opts.path);
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: opts.title,
     description: opts.description,
-    url: absoluteUrl(opts.path),
+    url,
     datePublished: opts.isoDate,
     dateModified: opts.updated ?? opts.isoDate,
     inLanguage: 'fa-IR',
     keywords: opts.keywords.join(', '),
-    author: { '@id': `${siteConfig.url}/#organization` },
+    // نویسنده = تیم فنی واقعی سایت (Organisation قابل مشاهده در /about/)
+    author: {
+      '@type': 'Organization',
+      '@id': `${siteConfig.url}/#organization`,
+      name: `تیم فنی ${siteConfig.name}`,
+      url: absoluteUrl('/about/'),
+    },
     publisher: { '@id': `${siteConfig.url}/#organization` },
-    mainEntityOfPage: absoluteUrl(opts.path),
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     image: absoluteUrl(opts.image ?? '/og-default.png'),
+  };
+}
+
+/** اسکیمای AboutPage برای صفحه درباره ما */
+export function getAboutPageSchema(opts: { path: string; description: string; dateModified: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: absoluteUrl(opts.path),
+    description: opts.description,
+    inLanguage: 'fa-IR',
+    dateModified: opts.dateModified,
+    mainEntity: { '@id': `${siteConfig.url}/#organization` },
+    author: { '@type': 'Organization', '@id': `${siteConfig.url}/#organization` },
   };
 }

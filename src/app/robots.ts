@@ -9,6 +9,17 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      // مسیرهای کمکی که ارزش ایندکس ندارند (تصاویر OG، فید، محموله‌های RSC)
+      // بدون بلاک کردن صفحات واقعی، فونت‌ها یا _next/static.
+      disallow: [
+        '/opengraph-image',
+        '/*/opengraph-image',
+        '/*/*/opengraph-image',
+        '/rss.xml',
+        '/index.txt',
+        '/*/index.txt',
+        '/*/*/index.txt',
+      ],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
     // فرمت رسمی بینگ برای Host: میزبان بدون scheme (مثلاً pich-goshti.ir)

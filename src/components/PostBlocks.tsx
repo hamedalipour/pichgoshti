@@ -29,6 +29,35 @@ function MidArticleCall() {
 }
 
 /**
+ * رندر لینک‌های درون‌متنی با سینتکس مارک‌داون سبک: [متن لینک](/path/)
+ * فقط برای لینک‌های داخلی/خارجی امن؛ متن ساده با همان رشته رندر می‌شود.
+ */
+function InlineText({ text }: { text: string }) {
+  if (!text.includes('[')) return <>{text}</>;
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+        if (!m) return <Fragment key={i}>{part}</Fragment>;
+        const [, label, href] = m;
+        const cls =
+          'font-bold text-brand-700 underline decoration-accent-400 decoration-2 underline-offset-4 transition hover:text-brand-600';
+        return href.startsWith('/') ? (
+          <Link key={i} href={href} className={cls}>
+            {label}
+          </Link>
+        ) : (
+          <a key={i} href={href} className={cls} rel="noopener">
+            {label}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
+/**
  * رندر بلوک‌های محتوای مقاله با استایل یکنواخت
  */
 export function PostBlocks({ blocks }: { blocks: PostBlock[] }) {
@@ -41,7 +70,7 @@ export function PostBlocks({ blocks }: { blocks: PostBlock[] }) {
           case 'h2':
             return (
               <h2 key={i} className="mt-4 text-xl font-extrabold leading-9 text-brand-950 sm:text-2xl">
-                {b.text}
+                <InlineText text={b.text} />
               </h2>
             );
           case 'h3':
@@ -53,7 +82,7 @@ export function PostBlocks({ blocks }: { blocks: PostBlock[] }) {
           case 'p':
             return (
               <p key={i} className="text-[16px] leading-9 text-slate-700">
-                {b.text}
+                <InlineText text={b.text} />
               </p>
             );
           case 'list':
@@ -62,7 +91,9 @@ export function PostBlocks({ blocks }: { blocks: PostBlock[] }) {
                 {b.items.map((item, j) => (
                   <li key={j} className="flex items-start gap-3 text-[15px] leading-8 text-slate-700">
                     <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 rounded-full bg-accent-500" />
-                    <span>{item}</span>
+                    <span>
+                      <InlineText text={item} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -70,7 +101,9 @@ export function PostBlocks({ blocks }: { blocks: PostBlock[] }) {
           case 'callout':
             return (
               <aside key={i} className="rounded-2xl border border-accent-500/40 bg-accent-500/10 px-5 py-4">
-                <p className="text-[15px] font-bold leading-8 text-accent-700">{b.text}</p>
+                <p className="text-[15px] font-bold leading-8 text-accent-700">
+                  <InlineText text={b.text} />
+                </p>
               </aside>
             );
           case 'table':
@@ -91,7 +124,7 @@ export function PostBlocks({ blocks }: { blocks: PostBlock[] }) {
                       <tr key={ri}>
                         {row.map((cell, ci) => (
                           <td key={ci} className={`px-4 py-3 leading-7 ${ci === 0 ? 'font-bold text-slate-800' : 'text-slate-600'}`}>
-                            {cell}
+                            <InlineText text={cell} />
                           </td>
                         ))}
                       </tr>

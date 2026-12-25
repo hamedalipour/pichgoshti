@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { areas, getArea, getNearbyAreas } from '@/data/areas';
 import { services } from '@/data/services';
 import { buildMetadata } from '@/lib/seo';
+import { getLocalBusinessSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/JsonLd';
 import { siteConfig, telHref } from '@/data/site';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SectionHeading } from '@/components/SectionHeading';
@@ -66,6 +68,7 @@ export default async function AreaPage({ params }: Params) {
 
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema()} />
       <section className="border-b border-slate-100 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10">
           <Breadcrumbs items={[{ name: 'مناطق تهران', href: '/areas/' }, { name: area.name }]} />

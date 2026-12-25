@@ -4,7 +4,7 @@ import { posts, getPost, readingTime } from '@/data/posts';
 import { getService } from '@/data/services';
 import { buildMetadata } from '@/lib/seo';
 import { absoluteUrl, siteConfig, telHref } from '@/data/site';
-import { getBlogPostSchema, getHowToSchema } from '@/lib/schema';
+import { getBlogPostSchema, getHowToSchema, getLocalBusinessSchema } from '@/lib/schema';
 import { buildImageSrcSet, getImageMeta, IMAGE_SIZES } from '@/lib/images';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { PostBlocks } from '@/components/PostBlocks';
@@ -60,10 +60,30 @@ export default async function BlogPostPage({ params }: Params) {
     })
     .sort((a, b) => b.score - a.score)
     .map((x) => x.p);
-  const relatedPosts = relatedRanked.slice(0, 3);
+  // «مطالب مرتبط»: فهرست دستی و دقیق اگر تعریف شده باشد؛ وگرنه نزدیک‌ترین هم‌خوشه‌ها
+  const manualRelated = (post.relatedPosts ?? [])
+    .map((s) => getPost(s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p) && p!.slug !== post.slug);
+  const relatedPosts = manualRelated.length
+    ? manualRelated.slice(0, 3)
+    : relatedRanked.slice(0, 3);
   const firstImage = post.blocks.find((b): b is Extract<typeof b, { type: 'image' }> => b.type === 'image');
   const firstImageMeta = firstImage ? getImageMeta(firstImage.src) : null;
   const firstImageSrcSet = firstImage && firstImageMeta ? buildImageSrcSet(firstImage.src, firstImageMeta) : undefined;
+  // مقالات هزینه/قیمت (پول‌ساز): CTA بالای مقاله علاوه بر CTA میانی و پایانی
+  const isMoneyPost = [
+    'backlight-cost-by-size',
+    'black-screen-with-sound',
+    'lg-backlight-replacement',
+    'snowa-repair-cost',
+    'tv-line-repair-cost',
+    'daewoo-repair-cost',
+    'tv-repair-cost',
+    'daewoo-backlight-replacement',
+    'snowa-backlight-replacement',
+    'samsung-backlight-replacement',
+    'broken-panel-duo-snowa',
+  ].includes(post.slug);
 
   return (
     <>
@@ -77,6 +97,7 @@ export default async function BlogPostPage({ params }: Params) {
           fetchPriority="high"
         />
       )}
+      <JsonLd data={getLocalBusinessSchema()} />
       <JsonLd
         data={getBlogPostSchema({
           title: post.title,
@@ -119,9 +140,33 @@ export default async function BlogPostPage({ params }: Params) {
               ⏱ زمان مطالعه: {readingTime(post.blocks)}
             </span>
           </div>
+          <p className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
+            <span>نویسنده و بازبین فنی:</span>
+            <Link href="/about/" className="font-extrabold text-brand-700 underline decoration-accent-400 underline-offset-4 hover:text-brand-600">
+              تیم فنی {siteConfig.name}
+            </Link>
+            <span>— تکنسین‌های تعمیر تلویزیون در تهران از سال {siteConfig.foundedYear}</span>
+          </p>
           <p className="rounded-2xl bg-brand-50 px-5 py-4 text-[15px] font-bold leading-8 text-brand-800">
             {post.excerpt}
           </p>
+
+          {isMoneyPost && (
+            <div className="flex flex-col gap-3 rounded-2xl border-2 border-accent-500/60 bg-accent-500/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-[15px] font-extrabold leading-8 text-brand-950">
+                قیمت دقیق مدل تلویزیون شما را تلفنی و رایگان بپرسید؛
+                <span className="text-accent-700"> عیب‌یابی شفاف، گارانتی کتبی {siteConfig.stats.warrantyMonths} ماهه.</span>
+              </p>
+              <a
+                href={telHref(siteConfig.phone)}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent-500 px-5 py-3 text-sm font-extrabold text-brand-950 shadow-sm transition hover:bg-accent-400"
+              >
+                <span aria-hidden="true">☎️</span>
+                تماس و استعلام قیمت
+                <span dir="ltr">{siteConfig.phoneDisplay}</span>
+              </a>
+            </div>
+          )}
 
           <div className="mt-2">
             <PostBlocks blocks={post.blocks} />

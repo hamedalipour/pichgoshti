@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { siteConfig, telHref, baleUrl, CTAS } from '@/data/site';
 import { FeatureIcon } from './ServiceIcon';
 import heroBanner from '@/assets/hero-banner.webp';
@@ -31,15 +32,35 @@ export function HomeHero() {
           </span>
 
           <h1 className="hero-rise text-4xl font-extrabold leading-[1.3] text-brand-950 [animation-delay:90ms] sm:text-5xl sm:leading-[1.25]">
-            تعمیر تخصصی تلویزیون دوو و اسنوا در تهران
+            تعمیر تلویزیون در تهران
             <span className="mt-3 block text-xl font-bold text-brand-600 sm:text-2xl">
-              تخصص اصلی ما دوو و اسنواست؛ به‌همراه همه برندهای دیگر با گارانتی کتبی
+              تخصصی برای تلویزیون‌های دوو و اسنوا — با گارانتی کتبی
             </span>
           </h1>
 
           <p className="hero-rise max-w-xl text-base leading-8 text-slate-600 [animation-delay:180ms] sm:text-lg">
-            تعمیر برد پاور، فلش اندروید، تعویض بک‌لایت و پنل تلویزیون‌های دوو و اسنوا و سایر برندهای LCD، LED و QLED.
+            تعمیر برد پاور، فلش اندروید، تعویض بک‌لایت و پنل تلویزیون‌های دوو و اسنوا و سایر برندهای LCD، LED و QLED؛
+            عیب‌یابی شفاف در محل و هزینه قطعی قبل از شروع کار. از ۶۰۰ هزار تومان برای فلش اندروید و از ۲.۲ میلیون تومان برای تعویض بک‌لایت.
           </p>
+
+          {/* لینک‌های مستقیم به صفحات اصلی و پول‌ساز — کشف سریع برای کاربر و خزنده */}
+          <nav aria-label="دسترسی سریع" className="hero-rise flex flex-wrap gap-2 [animation-delay:230ms]">
+            {[
+              { href: '/prices/', label: 'جدول تعرفه‌های ۱۴۰۵' },
+              { href: '/services/backlight/', label: 'تعویض بک‌لایت در محل' },
+              { href: '/brands/snowa/', label: 'تعمیر تلویزیون اسنوا' },
+              { href: '/brands/daewoo/', label: 'تعمیر تلویزیون دوو' },
+              { href: '/areas/', label: 'مناطق تحت پوشش تهران' },
+            ].map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="inline-flex items-center rounded-full border border-brand-100 bg-brand-50/60 px-4 py-2 text-sm font-bold text-brand-800 transition hover:border-brand-300 hover:bg-brand-50"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
           <div className="hero-rise flex w-full flex-col gap-3 [animation-delay:270ms] sm:w-auto sm:flex-row">
             <a
               href={telHref(siteConfig.phone)}

@@ -2,22 +2,25 @@ import { faqGroups, allFaqs } from '@/data/faqs';
 import { faqSchema } from '@/components/FaqAccordion';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { buildMetadata } from '@/lib/seo';
+import { getLocalBusinessSchema } from '@/lib/schema';
+import { siteConfig } from '@/data/site';
 import { PageHero } from '@/components/SectionHeading';
 import { JsonLd } from '@/components/JsonLd';
 import { CTASection } from '@/components/CTASection';
 
 export const metadata = buildMetadata({
-  title: 'سوالات متداول تعمیر تلویزیون | هزینه، گارانتی و تعمیر در محل',
-  description:
-    'پاسخ ۱۵+ پرسش رایج تعمیر تلویزیون: هزینه‌ها، گارانتی ۳ ماهه، تعمیر در محل و انتخاب تعمیرکار معتبر. مشاوره تلفنی رایگان: ۰۹۳۷۷۸۹۳۳۰۷',
+  title: `سوالات متداول تعمیر تلویزیون | هزینه، گارانتی و تعمیر در محل`,
+  description: `پاسخ ${allFaqs.length.toLocaleString('fa-IR')} پرسش رایج تعمیر تلویزیون: هزینه‌ها، گارانتی کتبی ۳ ماهه، تعمیر در محل و انتخاب تعمیرکار معتبر. مشاوره تلفنی رایگان: ${siteConfig.phoneDisplay}`,
   path: '/faq/',
 });
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema()} />
       <JsonLd data={faqSchema(allFaqs)} />
       <PageHero
+        breadcrumbs={[{ name: 'سوالات متداول' }]}
         title="سوالات متداول"
         description="هر سوال دیگری دارید، در بله یا تلفن پاسخ می‌گیرید؛ مشاوره اولیه ما رایگان است."
       />

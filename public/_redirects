@@ -1,4 +1,17 @@
-# Cloudflare Pages / Netlify redirects
-# /about بدون اسلش → /about/ (trailingSlash)
-/about          /about/          301
-/about/*        /about/         301
+# Cloudflare Pages / Netlify redirects — آینهٔ مسیرهای ۳۰۱ public/.htaccess
+/tv-repair /services/ 301
+/tv-repair/ /services/ 301
+/blog/tv-repair-prices-1405 /blog/tv-repair-cost/ 301
+/blog/tv-repair-prices-1405/ /blog/tv-repair-cost/ 301
+/blog/broken-panel-repair /blog/broken-panel-duo-snowa/ 301
+/blog/broken-panel-repair/ /blog/broken-panel-duo-snowa/ 301
+/blog/backlight-repair-cost /blog/backlight-cost-by-size/ 301
+/blog/backlight-repair-cost/ /blog/backlight-cost-by-size/ 301
+/blog/daewoo-backlight-repair /blog/daewoo-backlight-replacement/ 301
+/blog/daewoo-backlight-repair/ /blog/daewoo-backlight-replacement/ 301
+/blog/snowa-tv-stuck-on-logo /blog/snowa-stuck-on-logo/ 301
+/blog/snowa-tv-stuck-on-logo/ /blog/snowa-stuck-on-logo/ 301
+/blog/backlight-repair-vs-replacement /blog/backlight-repair-vs-replace/ 301
+/blog/backlight-repair-vs-replacement/ /blog/backlight-repair-vs-replace/ 301
+/blog/lg-backlight-repair /blog/lg-backlight-replacement/ 301
+/blog/lg-backlight-repair/ /blog/lg-backlight-replacement/ 301

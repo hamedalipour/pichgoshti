@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { buildMetadata } from '@/lib/seo';
+import { getLocalBusinessSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHero, SectionHeading } from '@/components/SectionHeading';
 import { CTASection } from '@/components/CTASection';
 
@@ -47,7 +49,9 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema()} />
       <PageHero
+        breadcrumbs={[{ name: 'شرایط استفاده' }]}
         title="شرایط استفاده و قوانین خدمات"
         description="قواعد شفاف قیمت‌گذاری، گارانتی کتبی ۳ ماهه، نحوه ارائه خدمات تعمیر تلویزیون و حریم خصوصی مشتریان پیچ‌گوشتی."
       />

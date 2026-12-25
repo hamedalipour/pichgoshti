@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Breadcrumbs, type Crumb } from './Breadcrumbs';
 
 /**
  * عنوان بخش‌ها با ابرتیول خطی — یکنواخت در کل سایت
@@ -40,15 +41,18 @@ export function SectionHeading({
 export function PageHero({
   title,
   description,
+  breadcrumbs,
   children,
 }: {
   title: string;
   description?: string;
+  breadcrumbs?: Crumb[];
   children?: ReactNode;
 }) {
   return (
     <section className="border-b border-slate-100 bg-gradient-to-l from-brand-50 via-white to-brand-50/60">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:py-14">
+        {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
         <h1 className="text-2xl font-extrabold leading-snug text-brand-950 sm:text-3xl lg:text-4xl">
           {title}
         </h1>

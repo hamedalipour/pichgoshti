@@ -1,11 +1,13 @@
 import { ContactForm } from '@/components/ContactForm';
 import { buildMetadata } from '@/lib/seo';
+import { getLocalBusinessSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHero } from '@/components/SectionHeading';
 import { siteConfig, telHref, baleUrl } from '@/data/site';
 
 export const metadata = buildMetadata({
-  title: 'تماس با ما و ثبت درخواست تعمیر تلویزیون',
-  description: `شماره تماس، بله، آدرس کارگاه در جمهوری اسلامی، محله جمالزاده و فرم ثبت درخواست تعمیر تلویزیون؛ پاسخ‌گویی شنبه تا پنجشنبه ۹ صبح تا ۸ شب.`,
+  title: 'تماس با ما و ثبت درخواست تعمیر تلویزیون در تهران',
+  description: `تماس با پیچ‌گوشتی: ${siteConfig.phoneDisplay}، بله، آدرس کارگاه در ${siteConfig.address.street} و فرم ثبت درخواست تعمیر تلویزیون؛ پاسخ‌گویی شنبه تا پنجشنبه ۹ صبح تا ۸ شب.`,
   path: '/contact/',
 });
 
@@ -39,7 +41,9 @@ const infoItems = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={getLocalBusinessSchema()} />
       <PageHero
+        breadcrumbs={[{ name: 'تماس با ما' }]}
         title="تماس با ما و ثبت درخواست تعمیر"
         description="تلفن بزنید، در بله پیام بدهید یا فرم را پر کنید؛ برآورد اولیه هزینه و زمان اعزام بلافاصله اعلام می‌شود. مشاوره اولیه رایگان است."
       >
@@ -108,6 +112,19 @@ export default function ContactPage() {
               referrerPolicy="no-referrer-when-downgrade"
               className="h-64 w-full border-0"
             />
+            {siteConfig.profiles?.[0] && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-4 py-3 text-sm">
+                <span className="text-slate-500">نشانی کارگاه روی نشان:</span>
+                <a
+                  href={siteConfig.profiles[0]}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-bold text-brand-700 underline decoration-accent-400 underline-offset-4 hover:text-brand-600"
+                >
+                  مشاهده در نقشه نشان
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
