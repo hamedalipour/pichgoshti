@@ -52,6 +52,7 @@ export function Footer() {
                 { href: '/brands/daewoo/', label: 'تعمیر تلویزیون دوو' },
                 { href: '/blog/backlight-cost-by-size/', label: 'هزینه تعویض بک‌لایت' },
                 { href: '/blog/tv-repair-cost/', label: 'هزینه تعمیر تلویزیون ۱۴۰۵' },
+                { href: 'https://electrotechco.ir/services/refrigerator/', label: 'تعمیر یخچال در تهران' },
               ].map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="inline-flex items-center py-1.5 text-slate-400 transition hover:text-accent-400">
