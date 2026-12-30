@@ -19,6 +19,10 @@ export function Footer() {
             در تهران، با گارانتی کتبی {siteConfig.stats.warrantyMonths} ماهه و قطعات اورجینال.
           </p>
           <SocialLinks />
+          <ul className="flex flex-col gap-1 text-sm">
+            <li><a href="https://rubika.ir/pichgoshtii" target="_blank" rel="noopener noreferrer" className="inline-flex items-center py-1.5 text-slate-400 transition hover:text-accent-400">کانال روبیکای پیچ‌گوشتی</a></li>
+            <li><a href="https://www.aparat.com/pichgoshti" target="_blank" rel="noopener noreferrer" className="inline-flex items-center py-1.5 text-slate-400 transition hover:text-accent-400">کانال آپارات پیچ‌گوشتی</a></li>
+          </ul>
         </div>
 
         {/* فقط لینک‌های هاب و چند صفحه کلیدی — لینک‌های تخصصی در خود محتوا و صفحات هاب می‌آیند

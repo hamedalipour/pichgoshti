@@ -19,7 +19,7 @@ export interface SiteConfig {
   address: { street: string; city: string; province: string; postalCode: string };
   geo: { lat: number; lng: number };
   workingHours: string;
-  social: { instagram: string; telegram: string; aparat: string };
+  social: { instagram: string; telegram: string; aparat: string; rubika?: string };
   /** پروفایل‌های خارجی کسب‌وکار (بلد، نشان، …) برای sameAs در اسکیما */
   profiles?: string[];
   foundedYear: string;
